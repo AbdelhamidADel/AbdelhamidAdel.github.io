@@ -1,0 +1,383 @@
+/* ==========================================================================
+   RESPONSIVE — desktop → tablet → phone
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .hero__grid {
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .float-chip--a {
+    left: -0.75rem;
+  }
+
+  .float-chip--b {
+    right: -0.75rem;
+  }
+
+  .about-story {
+    grid-column: span 12;
+    grid-row: auto;
+  }
+
+  .experience-card,
+  .principles-card {
+    grid-column: span 6;
+  }
+
+  .stack-card:nth-child(1),
+  .stack-card:nth-child(2) {
+    grid-column: span 6;
+  }
+
+  .stack-card:nth-child(3),
+  .stack-card:nth-child(4),
+  .stack-card:nth-child(5) {
+    grid-column: span 6;
+  }
+
+  .stack-card:nth-child(6) {
+    grid-column: span 12;
+  }
+
+  .project-card--migration {
+    grid-column: span 12;
+    grid-row: auto;
+  }
+
+  .project-card--pipeline,
+  .project-card--erp {
+    grid-column: span 6;
+  }
+
+  .project-card--lab {
+    grid-column: span 12;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "title"
+      "summary"
+      "cta";
+  }
+
+  .lab-cta {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Mobile navigation */
+  .nav {
+    padding-right: 0.35rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-panel {
+    position: fixed;
+    top: calc(var(--nav-h) + 0.55rem);
+    right: var(--gutter);
+    left: var(--gutter);
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(15, 17, 21, 0.96);
+    box-shadow: var(--shadow-lift);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+      visibility 0.3s;
+  }
+
+  .nav-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.1rem;
+  }
+
+  .nav-link {
+    justify-content: space-between;
+    padding: 0.8rem 0.85rem;
+    font-size: 0.92rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-link::after {
+    position: static;
+    display: block;
+    width: 4px;
+    height: 4px;
+    transform: none;
+  }
+
+  .nav-cta {
+    justify-content: center;
+    min-height: 2.9rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: auto;
+    padding-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero__copy {
+    padding-block: 0;
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+  }
+
+  .hero__visual {
+    justify-self: center;
+    width: min(100%, 22rem);
+  }
+
+  /* Sections */
+  .section-head--row {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .section-lead {
+    max-width: 36rem;
+  }
+
+  .experience-card,
+  .principles-card {
+    grid-column: span 12;
+  }
+
+  .project-card--pipeline,
+  .project-card--erp {
+    grid-column: span 12;
+  }
+
+  .writing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credential-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stack-card:nth-child(1),
+  .stack-card:nth-child(2),
+  .stack-card:nth-child(3),
+  .stack-card:nth-child(4),
+  .stack-card:nth-child(5),
+  .stack-card:nth-child(6) {
+    grid-column: span 12;
+  }
+
+  .stack-card:last-child {
+    display: flex;
+  }
+
+  .stack-card:last-child .tag-row {
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .project-card--migration,
+  .project-card--pipeline,
+  .project-card--erp,
+  .project-card--lab {
+    grid-column: span 12;
+  }
+
+  .credential-feature {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .credential-feature__logo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .writing-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__proof {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --section-y: clamp(4rem, 12vw, 5.5rem);
+  }
+
+  .hero {
+    padding-top: calc(var(--nav-h) + 2rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.55rem, 12.5vw, 3.6rem);
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__proof {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: transparent;
+  }
+
+  .hero__proof li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+  }
+
+  .hero__proof li:last-child {
+    border-bottom: 0;
+  }
+
+  .hero__proof strong {
+    font-size: 1.5rem;
+  }
+
+  .hero__proof span {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .hero__ticker {
+    gap: 0.4rem 1rem;
+    font-size: 0.55rem;
+  }
+
+  .hero__ticker span {
+    gap: 1rem;
+  }
+
+  .portrait-card {
+    transform: none;
+  }
+
+  .float-chip {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .float-chip--a {
+    top: 13%;
+    left: -0.35rem;
+  }
+
+  .float-chip--b {
+    right: -0.35rem;
+    bottom: 13%;
+  }
+
+  .float-chip__value {
+    font-size: 0.95rem;
+  }
+
+  .pipeline__track {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .pipeline__arrow {
+    display: none;
+  }
+
+  .pipeline__stage {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .metric {
+    padding: 0.7rem 0.6rem;
+  }
+
+  .metric__value {
+    font-size: 1.2rem;
+  }
+
+  .metric__label {
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+  }
+
+  .credential-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-nav {
+    gap: 0.75rem;
+  }
+
+  .contact-form {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand__text small {
+    display: none;
+  }
+
+  .credential-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .float-chip--a {
+    top: 10%;
+  }
+
+  .float-chip--b {
+    bottom: 10%;
+  }
+}

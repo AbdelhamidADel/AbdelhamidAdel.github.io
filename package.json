@@ -1,0 +1,18 @@
+{
+  "name": "abdelhamid-adel-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Static portfolio for Abdelhamid Adel, data engineer. Zero-build, deployed on GitHub Pages.",
+  "scripts": {
+    "serve": "npx serve .",
+    "typecheck": "tsc -p jsconfig.json",
+    "lint": "eslint js",
+    "check": "npm run typecheck && npm run lint"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.4.0",
+    "typescript": "^5.9.3"
+  }
+}
