@@ -1240,7 +1240,7 @@ body.nav-open .nav-backdrop {
   border-color: var(--border-strong);
 }
 
-/* Center lone item on the last row (7 certs → 3+3+1) */
+/* Center lone item on the last row */
 .cert-tile:last-child:nth-child(3n + 1):not(:only-child) {
   grid-column: 2;
 }
@@ -1253,6 +1253,7 @@ body.nav-open .nav-backdrop {
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--text-dim);
+  white-space: nowrap;
 }
 
 .cert-tile-name {
